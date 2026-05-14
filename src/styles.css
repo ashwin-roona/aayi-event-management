@@ -1,0 +1,159 @@
+@import "tailwindcss" source(none);
+@source "../src";
+@import "tw-animate-css";
+
+@custom-variant dark (&:is(.dark *));
+
+@theme inline {
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-primary-glow: var(--primary-glow);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-cyan-accent: var(--cyan-accent);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-card-glass: var(--card-glass);
+  --font-serif: "Cormorant Garamond", "Playfair Display", serif;
+  --font-sans: "Inter", "Montserrat", sans-serif;
+  --shadow-glow: 0 0 40px color-mix(in oklab, var(--primary) 40%, transparent);
+  --shadow-glow-strong: 0 0 60px color-mix(in oklab, var(--primary) 60%, transparent);
+  --gradient-primary: linear-gradient(135deg, oklch(0.55 0.27 295), oklch(0.7 0.22 290));
+  --gradient-bg: linear-gradient(180deg, var(--background), var(--background-end));
+}
+
+/* DARK is default */
+:root {
+  --radius: 0.75rem;
+  --background: oklch(0.08 0.02 290);
+  --background-end: oklch(0.1 0.03 290);
+  --foreground: oklch(1 0 0);
+  --card: oklch(0.13 0.04 290);
+  --card-foreground: oklch(1 0 0);
+  --card-glass: oklch(0.13 0.04 290 / 0.6);
+  --popover: oklch(0.13 0.04 290);
+  --popover-foreground: oklch(1 0 0);
+  --primary: oklch(0.55 0.27 295);
+  --primary-foreground: oklch(1 0 0);
+  --primary-glow: oklch(0.7 0.22 290);
+  --secondary: oklch(0.18 0.04 290);
+  --secondary-foreground: oklch(0.95 0 0);
+  --muted: oklch(0.18 0.04 290);
+  --muted-foreground: oklch(0.78 0.04 290);
+  --accent: oklch(0.7 0.22 290);
+  --accent-foreground: oklch(1 0 0);
+  --cyan-accent: oklch(0.85 0.18 200);
+  --destructive: oklch(0.6 0.24 27);
+  --destructive-foreground: oklch(1 0 0);
+  --border: oklch(0.55 0.27 295 / 0.25);
+  --input: oklch(0.2 0.04 290);
+  --ring: oklch(0.55 0.27 295);
+}
+
+.light {
+  --background: oklch(0.985 0.008 80);
+  --background-end: oklch(0.97 0.012 80);
+  --foreground: oklch(0.18 0.03 280);
+  --card: oklch(1 0 0);
+  --card-foreground: oklch(0.18 0.03 280);
+  --card-glass: oklch(1 0 0 / 0.85);
+  --popover: oklch(1 0 0);
+  --popover-foreground: oklch(0.18 0.03 280);
+  --primary: oklch(0.55 0.27 295);
+  --primary-foreground: oklch(1 0 0);
+  --primary-glow: oklch(0.7 0.22 290);
+  --secondary: oklch(0.95 0.02 290);
+  --secondary-foreground: oklch(0.2 0.03 280);
+  --muted: oklch(0.95 0.02 290);
+  --muted-foreground: oklch(0.4 0.03 280);
+  --accent: oklch(0.92 0.04 290);
+  --accent-foreground: oklch(0.2 0.03 280);
+  --cyan-accent: oklch(0.7 0.15 200);
+  --border: oklch(0.55 0.27 295 / 0.2);
+  --input: oklch(0.94 0.02 290);
+  --ring: oklch(0.55 0.27 295);
+}
+
+@layer base {
+  * {
+    border-color: var(--color-border);
+  }
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    background: var(--gradient-bg);
+    color: var(--color-foreground);
+    font-family: var(--font-sans);
+    transition: background 0.5s ease, color 0.5s ease;
+    min-height: 100vh;
+  }
+  h1, h2, h3, h4 {
+    font-family: var(--font-serif);
+    letter-spacing: -0.01em;
+  }
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--card-glass);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid var(--color-border);
+  }
+  .text-gradient {
+    background: var(--gradient-primary);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .glow-primary {
+    box-shadow: var(--shadow-glow);
+  }
+  .glow-primary-strong {
+    box-shadow: var(--shadow-glow-strong);
+  }
+  .hover-lift {
+    transition: transform 0.3s ease, box-shadow 0.3s ease, border-color 0.3s ease;
+  }
+  .hover-lift:hover {
+    transform: translateY(-8px) scale(1.02);
+    box-shadow: var(--shadow-glow);
+    border-color: var(--color-primary);
+  }
+  .grid-bg {
+    background-image:
+      linear-gradient(var(--color-border) 1px, transparent 1px),
+      linear-gradient(90deg, var(--color-border) 1px, transparent 1px);
+    background-size: 60px 60px;
+    mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  }
+  .fade-up {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  .fade-up.in-view {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@font-face { font-family: "Cormorant Garamond"; font-display: swap; src: local("Cormorant Garamond"); }
