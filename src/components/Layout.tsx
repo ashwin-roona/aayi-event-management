@@ -2,6 +2,7 @@ import { Link, useLocation } from "@tanstack/react-router";
 import { Moon, Sun, Menu, X, Instagram, Facebook, Youtube, MapPin, Mail, Phone } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { useTheme } from "./ThemeProvider";
+import aayiLogo from "/images/aayi-logo.png"
 
 const links = [
   { to: "/", label: "Home" },
@@ -19,7 +20,7 @@ function Navbar() {
     <header className="fixed top-0 left-0 right-0 z-50 backdrop-blur-xl bg-background/60 border-b border-primary/20">
       <nav className="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
         <Link to="/" className="flex items-center gap-2 font-serif text-xl font-semibold">
-          AAYI<span className="text-primary">.</span>
+          <img src={aayiLogo} alt="AAYI LOGO" style={{ width: "65px" }} />
         </Link>
         <ul className="hidden md:flex items-center gap-8">
           {links.map((l) => (
@@ -71,7 +72,7 @@ function Footer() {
     <footer className="mt-32 border-t-2 border-primary/60 bg-background/80 backdrop-blur-xl">
       <div className="max-w-7xl mx-auto px-6 py-16 grid md:grid-cols-4 gap-10">
         <div>
-          <div className="font-serif text-2xl mb-3">AAYI<span className="text-primary">.</span></div>
+          <div className="font-serif text-2xl mb-3"><img src={aayiLogo} alt="AAYI LOGO" style={{ width: "150px" }} /></div>
           <p className="text-sm text-muted-foreground">Crafting extraordinary moments with timeless elegance and modern sophistication.</p>
           <div className="flex gap-3 mt-4">
             {[Instagram, Facebook, Youtube].map((Icon, i) => (
